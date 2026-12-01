@@ -19,6 +19,7 @@ select = ["E", "W", "F", "I", "B", "UP", "S"]
 # ---------- Testes ----------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
 
 # ---------- Cobertura ----------
