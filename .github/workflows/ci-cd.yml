@@ -1,0 +1,292 @@
+# ================================================================
+#  é Feira! – Pipeline de CI/CD
+#  build → [lint | vulnerabilidades | testes] → cobertura
+#        → imagem Docker (Docker Hub) → deploy em produção (SSH)
+# ================================================================
+name: CI/CD e-feira
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/e-feira
+
+jobs:
+  # ------------------------------------------------------------
+  # 1. BUILD – instala dependências e valida que a aplicação sobe
+  # ------------------------------------------------------------
+  build:
+    name: Build da aplicação
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Compilar código-fonte (erros de sintaxe)
+        run: python -m compileall -q app wsgi.py
+
+      - name: Validar dados.json
+        run: python -c "from app import dominio; d = dominio.carregar_dados(); print(len(d['FEIRAS']), 'feiras carregadas')"
+
+      - name: Smoke test – subir o Gunicorn e chamar /health
+        run: |
+          gunicorn --bind 127.0.0.1:8000 --daemon wsgi:app
+          sleep 3
+          curl -fsS http://127.0.0.1:8000/health
+          curl -fsS -o /dev/null http://127.0.0.1:8000/
+
+  # ------------------------------------------------------------
+  # 2. LINT – padrão de código (ruff)
+  # ------------------------------------------------------------
+  lint:
+    name: Teste Lint
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: Ruff – regras de estilo e boas práticas
+        run: ruff check . --output-format=github
+
+      - name: Ruff – formatação do código
+        run: ruff format --check --diff .
+
+  # ------------------------------------------------------------
+  # 3. AVALIAÇÃO DE VULNERABILIDADES (código + dependências)
+  # ------------------------------------------------------------
+  vulnerabilidades:
+    name: Avaliação de vulnerabilidades
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: pip-audit – CVEs nas dependências (requirements.txt)
+        run: pip-audit -r requirements.txt --strict --desc
+
+      - name: Bandit – análise estática de segurança (SAST)
+        run: |
+          mkdir -p relatorios
+          bandit -r app -ll -f json -o relatorios/bandit.json || true
+          bandit -r app -ll
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-seguranca
+          path: relatorios/
+
+  # ------------------------------------------------------------
+  # 4. TESTES UNITÁRIOS
+  # ------------------------------------------------------------
+  testes:
+    name: Testes unitários
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: Pytest
+        run: |
+          mkdir -p relatorios
+          pytest -v --junitxml=relatorios/junit.xml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado-testes
+          path: relatorios/junit.xml
+
+  # ------------------------------------------------------------
+  # 5. TESTE DE COBERTURA – falha se ficar abaixo de 80%
+  # ------------------------------------------------------------
+  cobertura:
+    name: Teste de cobertura
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: Pytest com cobertura (mínimo 80%)
+        run: |
+          pytest --cov=app --cov-branch \
+                 --cov-report=term-missing \
+                 --cov-report=xml \
+                 --cov-report=html \
+                 --cov-fail-under=80
+
+      - name: Resumo da cobertura na página do workflow
+        if: always()
+        run: |
+          echo "## Cobertura de testes" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-cobertura
+          path: |
+            coverage.xml
+            htmlcov/
+
+  # ------------------------------------------------------------
+  # 6. IMAGEM DOCKER – build, scan da imagem e push no Docker Hub
+  #    (só em push na main; em pull request não publica nada)
+  # ------------------------------------------------------------
+  docker:
+    name: Build e publicação da imagem Docker
+    needs: [lint, vulnerabilidades, cobertura]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.versao.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versão da imagem (SHA curto do commit)
+        id: versao
+        run: echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build da imagem (local, para escanear antes de publicar)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE_NAME }}:scan
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Teste do container (healthcheck)
+        run: |
+          docker run -d --name teste -p 8000:8000 ${{ env.IMAGE_NAME }}:scan
+          for i in $(seq 1 10); do
+            curl -fsS http://localhost:8000/health && exit 0
+            sleep 2
+          done
+          docker logs teste
+          exit 1
+
+      - name: Vulnerabilidades da imagem (Docker Scout – críticas e altas)
+        uses: docker/scout-action@v1
+        with:
+          command: cves
+          image: local://${{ env.IMAGE_NAME }}:scan
+          only-severities: critical,high
+          only-fixed: true
+          exit-code: true
+
+      - name: Publicar no Docker Hub
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ steps.versao.outputs.tag }}
+            ${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha
+
+  # ------------------------------------------------------------
+  # 7. DEPLOY – instancia o container no servidor de produção
+  # ------------------------------------------------------------
+  deploy:
+    name: Deploy em produção
+    needs: docker
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Atualizar container via SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          IMAGE: ${{ env.IMAGE_NAME }}:${{ needs.docker.outputs.tag }}
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          envs: IMAGE
+          script: |
+            set -e
+            echo "Publicando $IMAGE"
+            docker pull "$IMAGE"
+
+            # guarda a imagem atual para rollback
+            ANTERIOR=$(docker inspect --format '{{.Config.Image}}' efeira 2>/dev/null || true)
+
+            docker rm -f efeira 2>/dev/null || true
+            docker run -d \
+              --name efeira \
+              --restart unless-stopped \
+              -p 80:8000 \
+              "$IMAGE"
+
+            # verifica se subiu; se não, volta a versão anterior
+            for i in $(seq 1 15); do
+              if curl -fsS http://localhost/health; then
+                echo " -> deploy OK"
+                docker image prune -f
+                exit 0
+              fi
+              sleep 2
+            done
+
+            echo "Falha no healthcheck"; docker logs efeira
+            if [ -n "$ANTERIOR" ]; then
+              echo "Rollback para $ANTERIOR"
+              docker rm -f efeira
+              docker run -d --name efeira --restart unless-stopped -p 80:8000 "$ANTERIOR"
+            fi
+            exit 1

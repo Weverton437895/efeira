@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>é Feira! – Fichas de pesquisa e teste</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__marca">
+      <span class="topo__logo" aria-hidden="true">🧺</span>
+      <div>
+        <h1 class="topo__titulo">é Feira!</h1>
+        <p class="topo__sub">Fichas de pesquisa e teste de usabilidade</p>
+      </div>
+    </div>
+    <a class="topo__link" href="index.html">Voltar ao app</a>
+  </header>
+
+  <main id="conteudo" class="fichas" tabindex="-1">
+    <p class="fichas__intro">
+      Fichas para as Etapas 1, 2, 5 e 6 da atividade. Preencham com respostas <strong>reais</strong>
+      dos entrevistados e do teste — não inventem respostas. Imprimam uma cópia por pessoa.
+    </p>
+
+    <button type="button" class="botao botao-imprimir" onclick="window.print()">Imprimir fichas</button>
+
+    <nav class="fichas__nav" aria-label="Fichas">
+      <a href="#ficha1">1. Descoberta</a>
+      <a href="#ficha2">2. Entrevista</a>
+      <a href="#ficha3">3. Roteiro do teste</a>
+      <a href="#ficha4">4. Registro do teste</a>
+      <a href="#ficha5">5. Pós-teste</a>
+      <a href="#ficha6">6. Reflexão</a>
+    </nav>
+
+    <!-- ================= FICHA 1 ================= -->
+    <section class="ficha" id="ficha1" aria-labelledby="t1">
+      <h2 id="t1">Ficha 1 – Descoberta do problema</h2>
+      <p>Etapa 1 · 15 minutos</p>
+
+      <div class="linha2">
+        <label class="campo"><span>Equipe</span><input type="text"></label>
+        <label class="campo"><span>Data</span><input type="date"></label>
+      </div>
+      <label class="campo"><span>Integrantes e funções (pesquisador, designer, desenvolvedor, testador)</span><textarea></textarea></label>
+
+      <label class="campo"><span>Nome do projeto</span><input type="text" value="é Feira!"></label>
+      <label class="campo"><span>Público-alvo</span>
+        <textarea placeholder="Ex.: moradores e turistas de Praia Grande que fazem compras em feiras livres; feirantes."></textarea></label>
+      <label class="campo"><span>Problema principal</span>
+        <textarea placeholder="Ex.: as feiras mudam de bairro a cada dia e não há um lugar simples para saber onde e quando elas acontecem, nem o que cada barraca vende."></textarea></label>
+      <label class="campo"><span>Objetivo do sistema</span>
+        <textarea placeholder="Ex.: mostrar em um painel semanal onde está a feira de cada dia e permitir encontrar barracas, produtos, preços e formas de pagamento."></textarea></label>
+    </section>
+
+    <!-- ================= FICHA 2 ================= -->
+    <section class="ficha" id="ficha2" aria-labelledby="t2">
+      <h2 id="t2">Ficha 2 – Roteiro de entrevista</h2>
+      <p>Etapa 2 · 20 minutos · mínimo de 2 pessoas (uma ficha por entrevistado)</p>
+
+      <p class="ficha__dica">
+        Apresente-se, diga que é um trabalho da faculdade e que não existe resposta certa ou errada.
+        Faça perguntas abertas, deixe a pessoa falar e anote as palavras dela.
+      </p>
+
+      <h3>Perfil do entrevistado</h3>
+      <div class="linha2">
+        <label class="campo"><span>Nome ou apelido (opcional)</span><input type="text"></label>
+        <label class="campo"><span>Bairro onde mora</span><input type="text"></label>
+      </div>
+      <fieldset class="opcoes">
+        <legend>Faixa de idade</legend>
+        <label><input type="radio" name="idade"> até 17</label>
+        <label><input type="radio" name="idade"> 18–29</label>
+        <label><input type="radio" name="idade"> 30–44</label>
+        <label><input type="radio" name="idade"> 45–59</label>
+        <label><input type="radio" name="idade"> 60 ou mais</label>
+      </fieldset>
+      <fieldset class="opcoes">
+        <legend>Com que frequência vai à feira?</legend>
+        <label><input type="radio" name="freq"> Toda semana</label>
+        <label><input type="radio" name="freq"> Algumas vezes por mês</label>
+        <label><input type="radio" name="freq"> Raramente</label>
+        <label><input type="radio" name="freq"> Nunca</label>
+      </fieldset>
+      <fieldset class="opcoes">
+        <legend>Usa o celular para procurar informações do dia a dia?</legend>
+        <label><input type="radio" name="cel"> Sim, sempre</label>
+        <label><input type="radio" name="cel"> Às vezes</label>
+        <label><input type="radio" name="cel"> Quase nunca</label>
+      </fieldset>
+
+      <h3>Perguntas abertas</h3>
+      <ol>
+        <li><label class="campo"><span>Como você descobre onde e em que dia tem feira perto de você?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>Qual é a maior dificuldade que você tem ao ir à feira?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>Conte a última vez que foi à feira: o que foi comprar e como encontrou a barraca certa?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>Já deixou de comprar algo porque a barraca não aceitava sua forma de pagamento? Como foi?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>Você costuma comparar preços entre barracas? Como faz isso hoje?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>Que informação você gostaria de saber antes de sair de casa para a feira?</span><textarea></textarea></label></li>
+        <li><label class="campo"><span>O que tornaria ir à feira mais simples para você?</span><textarea></textarea></label></li>
+      </ol>
+
+      <label class="campo"><span>Observações do pesquisador (frases marcantes, reações, dúvidas)</span><textarea></textarea></label>
+
+      <h3>Síntese – três principais descobertas (preencher após as entrevistas)</h3>
+      <label class="campo"><span>Descoberta 1</span><textarea></textarea></label>
+      <label class="campo"><span>Descoberta 2</span><textarea></textarea></label>
+      <label class="campo"><span>Descoberta 3</span><textarea></textarea></label>
+      <label class="campo"><span>Como essas descobertas influenciaram o projeto?</span><textarea></textarea></label>
+    </section>
+
+    <!-- ================= FICHA 3 ================= -->
+    <section class="ficha" id="ficha3" aria-labelledby="t3">
+      <h2 id="t3">Ficha 3 – Roteiro do teste de usabilidade</h2>
+      <p>Etapa 5 · 20 minutos · para o testador ler ao participante</p>
+
+      <p class="ficha__dica">
+        <strong>Regra da atividade:</strong> não explique como navegar. Leia a tarefa, entregue o celular ou
+        computador e só observe. Se a pessoa perguntar, responda: “Faça como você acha que deve ser”.
+        Peça que ela pense em voz alta.
+      </p>
+
+      <h3>Fala de abertura</h3>
+      <p>“Estamos testando o aplicativo, não você. Não existe erro. Vou pedir algumas tarefas;
+        tente fazer sozinho e vá falando o que está pensando.”</p>
+
+      <h3>Tarefas</h3>
+      <div class="tarefa">
+        <strong>Tarefa 1 (principal):</strong> “Você quer ir à feira no sábado. Descubra em quais bairros vai ter feira e em que horário.”
+        <br><small>Sucesso: chega ao sábado e informa os bairros e horários.</small>
+      </div>
+      <div class="tarefa">
+        <strong>Tarefa 2:</strong> “Na feira do Canto do Forte, encontre uma barraca que vende banana e veja quanto custa a dúzia.”
+        <br><small>Sucesso: abre a feira, usa a busca ou o mapa e informa o preço.</small>
+      </div>
+      <div class="tarefa">
+        <strong>Tarefa 3:</strong> “Você só tem cartão de crédito. Nessa mesma feira, descubra se a peixaria aceita crédito.”
+        <br><small>Sucesso: abre a barraca da peixaria e encontra as formas de pagamento.</small>
+      </div>
+      <div class="tarefa">
+        <strong>Tarefa 4:</strong> “Você queria ir à feira na segunda-feira. O que o aplicativo diz?”
+        <br><small>Sucesso: entende que não há feira nesse dia.</small>
+      </div>
+    </section>
+
+    <!-- ================= FICHA 4 ================= -->
+    <section class="ficha" id="ficha4" aria-labelledby="t4">
+      <h2 id="t4">Ficha 4 – Registro do teste</h2>
+      <p>Uma ficha por participante</p>
+
+      <div class="linha2">
+        <label class="campo"><span>Grupo que criou o protótipo</span><input type="text"></label>
+        <label class="campo"><span>Grupo que realizou o teste</span><input type="text"></label>
+      </div>
+
+      <table class="escala">
+        <caption class="sr-only">Resultado de cada tarefa</caption>
+        <thead>
+          <tr><th scope="col">Tarefa</th><th scope="col">Sim, sem dificuldade</th><th scope="col">Sim, com dificuldade</th><th scope="col">Não conseguiu</th><th scope="col">Tempo (min)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1. Feiras de sábado</th><td><input type="radio" name="r1" aria-label="Tarefa 1: sem dificuldade"></td><td><input type="radio" name="r1" aria-label="Tarefa 1: com dificuldade"></td><td><input type="radio" name="r1" aria-label="Tarefa 1: não conseguiu"></td><td><input type="text" size="3" aria-label="Tempo tarefa 1"></td></tr>
+          <tr><th scope="row">2. Preço da banana</th><td><input type="radio" name="r2" aria-label="Tarefa 2: sem dificuldade"></td><td><input type="radio" name="r2" aria-label="Tarefa 2: com dificuldade"></td><td><input type="radio" name="r2" aria-label="Tarefa 2: não conseguiu"></td><td><input type="text" size="3" aria-label="Tempo tarefa 2"></td></tr>
+          <tr><th scope="row">3. Pagamento da peixaria</th><td><input type="radio" name="r3" aria-label="Tarefa 3: sem dificuldade"></td><td><input type="radio" name="r3" aria-label="Tarefa 3: com dificuldade"></td><td><input type="radio" name="r3" aria-label="Tarefa 3: não conseguiu"></td><td><input type="text" size="3" aria-label="Tempo tarefa 3"></td></tr>
+          <tr><th scope="row">4. Segunda-feira</th><td><input type="radio" name="r4" aria-label="Tarefa 4: sem dificuldade"></td><td><input type="radio" name="r4" aria-label="Tarefa 4: com dificuldade"></td><td><input type="radio" name="r4" aria-label="Tarefa 4: não conseguiu"></td><td><input type="text" size="3" aria-label="Tempo tarefa 4"></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Observações</h3>
+      <label class="campo"><span>1. O que o usuário fez ou disse durante as tarefas?</span><textarea></textarea></label>
+      <label class="campo"><span>2. Qual dificuldade foi observada? (ex.: botão difícil de encontrar, texto confuso, caminho pouco claro)</span><textarea></textarea></label>
+      <label class="campo"><span>3. O que funcionou bem no protótipo?</span><textarea></textarea></label>
+      <label class="campo"><span>4. Qual melhoria a equipe recomenda?</span><textarea></textarea></label>
+      <label class="campo"><span>5. Que alteração foi realmente feita após o teste?</span><textarea></textarea></label>
+    </section>
+
+    <!-- ================= FICHA 5 ================= -->
+    <section class="ficha" id="ficha5" aria-labelledby="t5">
+      <h2 id="t5">Ficha 5 – Questionário pós-teste (para o participante)</h2>
+      <p>Marque de 1 (discordo totalmente) a 5 (concordo totalmente).</p>
+
+      <table class="escala">
+        <caption class="sr-only">Avaliação do participante de 1 a 5</caption>
+        <thead>
+          <tr><th scope="col">Afirmação</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr>
+        </thead>
+        <tbody id="escala-pos"></tbody>
+      </table>
+
+      <h3>Perguntas abertas</h3>
+      <label class="campo"><span>O que você mais gostou no aplicativo?</span><textarea></textarea></label>
+      <label class="campo"><span>O que te deixou confuso ou com dúvida?</span><textarea></textarea></label>
+      <label class="campo"><span>Que informação ou função faltou?</span><textarea></textarea></label>
+      <fieldset class="opcoes">
+        <legend>Você usaria o “é Feira!” antes de ir à feira?</legend>
+        <label><input type="radio" name="usaria"> Sim</label>
+        <label><input type="radio" name="usaria"> Talvez</label>
+        <label><input type="radio" name="usaria"> Não</label>
+      </fieldset>
+    </section>
+
+    <!-- ================= FICHA 6 ================= -->
+    <section class="ficha" id="ficha6" aria-labelledby="t6">
+      <h2 id="t6">Ficha 6 – Reflexão da equipe e apresentação</h2>
+      <p>Etapa 6 · 10 minutos</p>
+
+      <label class="campo"><span>O que aprendemos sobre os usuários?</span><textarea></textarea></label>
+      <label class="campo"><span>Melhoria feita após o teste (antes → depois)</span><textarea></textarea></label>
+      <label class="campo"><span>Se tivéssemos mais tempo, o que melhoraríamos?</span><textarea></textarea></label>
+
+      <h3>Roteiro da apresentação (até 2 minutos)</h3>
+      <ol>
+        <li>Problema: as feiras mudam de lugar a cada dia e é difícil saber onde estão e o que cada barraca vende.</li>
+        <li>Pesquisa: quem entrevistamos e as três descobertas.</li>
+        <li>Solução: demonstração rápida — escolher o dia, abrir a feira, buscar um produto, ver a barraca.</li>
+        <li>Teste: o que observamos no outro grupo.</li>
+        <li>Melhoria: o que mudamos depois do teste.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Protótipo acadêmico – Disciplina de UX (DSM).</p>
+  </footer>
+
+  <script>
+    // Monta a escala do questionário pós-teste
+    const frases = [
+      "Foi fácil descobrir onde tem feira no dia que escolhi.",
+      "Entendi o mapa das barracas.",
+      "A busca me ajudou a encontrar o que eu queria.",
+      "Os preços e as formas de pagamento estavam claros.",
+      "Os textos estavam fáceis de ler (tamanho e cor).",
+      "Eu me senti seguro(a) usando o aplicativo."
+    ];
+    document.getElementById("escala-pos").innerHTML = frases.map((f, i) =>
+      `<tr><th scope="row">${f}</th>` +
+      [1,2,3,4,5].map(n => `<td><input type="radio" name="p${i}" aria-label="${f} Nota ${n}"></td>`).join("") +
+      `</tr>`).join("");
+  </script>
+</body>
+</html>

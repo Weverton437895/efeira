@@ -1,0 +1,600 @@
+{
+  "DIAS": [
+    {
+      "id": "dom",
+      "nome": "Domingo",
+      "curto": "Dom"
+    },
+    {
+      "id": "seg",
+      "nome": "Segunda",
+      "curto": "Seg"
+    },
+    {
+      "id": "ter",
+      "nome": "Terça",
+      "curto": "Ter"
+    },
+    {
+      "id": "qua",
+      "nome": "Quarta",
+      "curto": "Qua"
+    },
+    {
+      "id": "qui",
+      "nome": "Quinta",
+      "curto": "Qui"
+    },
+    {
+      "id": "sex",
+      "nome": "Sexta",
+      "curto": "Sex"
+    },
+    {
+      "id": "sab",
+      "nome": "Sábado",
+      "curto": "Sáb"
+    }
+  ],
+  "CATEGORIAS": {
+    "frutas": {
+      "nome": "Frutas",
+      "icone": "🍌"
+    },
+    "verduras": {
+      "nome": "Verduras",
+      "icone": "🥬"
+    },
+    "legumes": {
+      "nome": "Legumes",
+      "icone": "🥕"
+    },
+    "peixes": {
+      "nome": "Peixes",
+      "icone": "🐟"
+    },
+    "carnes": {
+      "nome": "Carnes e ovos",
+      "icone": "🥚"
+    },
+    "lanches": {
+      "nome": "Lanches",
+      "icone": "🥟"
+    },
+    "doces": {
+      "nome": "Doces",
+      "icone": "🍬"
+    },
+    "outros": {
+      "nome": "Outros",
+      "icone": "🪴"
+    }
+  },
+  "BARRACAS": {
+    "b1": {
+      "nome": "Hortifruti do Zé",
+      "feirante": "José Almeida",
+      "categoria": "verduras",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Alface (maço)",
+          3
+        ],
+        [
+          "Couve (maço)",
+          3
+        ],
+        [
+          "Cheiro-verde (maço)",
+          2.5
+        ],
+        [
+          "Rúcula (maço)",
+          3.5
+        ]
+      ]
+    },
+    "b2": {
+      "nome": "Frutas da Dona Cida",
+      "feirante": "Aparecida Souza",
+      "categoria": "frutas",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix",
+        "Débito"
+      ],
+      "produtos": [
+        [
+          "Banana prata (dúzia)",
+          6
+        ],
+        [
+          "Maçã (kg)",
+          9.9
+        ],
+        [
+          "Mamão (unidade)",
+          5
+        ],
+        [
+          "Laranja (kg)",
+          4
+        ]
+      ]
+    },
+    "b3": {
+      "nome": "Peixaria Mar Azul",
+      "feirante": "Carlos Nakamura",
+      "categoria": "peixes",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix",
+        "Débito",
+        "Crédito"
+      ],
+      "produtos": [
+        [
+          "Pescada (kg)",
+          32.9
+        ],
+        [
+          "Sardinha (kg)",
+          14.9
+        ],
+        [
+          "Camarão médio (kg)",
+          59.9
+        ],
+        [
+          "Tilápia filé (kg)",
+          39.9
+        ]
+      ]
+    },
+    "b4": {
+      "nome": "Pastel do Japa",
+      "feirante": "Paulo Tanaka",
+      "categoria": "lanches",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix",
+        "Débito",
+        "Crédito"
+      ],
+      "produtos": [
+        [
+          "Pastel de carne",
+          10
+        ],
+        [
+          "Pastel de queijo",
+          10
+        ],
+        [
+          "Pastel de palmito",
+          12
+        ],
+        [
+          "Caldo de cana (300 ml)",
+          8
+        ]
+      ]
+    },
+    "b5": {
+      "nome": "Ovos & Queijos Serra",
+      "feirante": "Marta Ribeiro",
+      "categoria": "carnes",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Ovos brancos (dúzia)",
+          12
+        ],
+        [
+          "Ovos caipira (dúzia)",
+          16
+        ],
+        [
+          "Queijo minas (kg)",
+          35
+        ]
+      ]
+    },
+    "b6": {
+      "nome": "Temperos da Bahia",
+      "feirante": "Joana Santos",
+      "categoria": "outros",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Colorau (100 g)",
+          4
+        ],
+        [
+          "Pimenta-do-reino (100 g)",
+          7
+        ],
+        [
+          "Mix para peixe (100 g)",
+          6
+        ]
+      ]
+    },
+    "b7": {
+      "nome": "Legumes Boa Safra",
+      "feirante": "Antônio Pereira",
+      "categoria": "legumes",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix",
+        "Débito"
+      ],
+      "produtos": [
+        [
+          "Batata (kg)",
+          5.99
+        ],
+        [
+          "Cebola (kg)",
+          4.99
+        ],
+        [
+          "Cenoura (kg)",
+          4.49
+        ],
+        [
+          "Tomate (kg)",
+          7.99
+        ]
+      ]
+    },
+    "b8": {
+      "nome": "Jardim Flor de Lis",
+      "feirante": "Luciana Melo",
+      "categoria": "outros",
+      "pagamentos": [
+        "Pix",
+        "Débito",
+        "Crédito"
+      ],
+      "produtos": [
+        [
+          "Suculenta (vaso)",
+          15
+        ],
+        [
+          "Orquídea",
+          45
+        ],
+        [
+          "Terra adubada (saco 2 kg)",
+          10
+        ]
+      ]
+    },
+    "b9": {
+      "nome": "Doces da Vó Lurdes",
+      "feirante": "Lurdes Oliveira",
+      "categoria": "doces",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Cocada",
+          5
+        ],
+        [
+          "Pé de moleque",
+          4
+        ],
+        [
+          "Bolo de pote",
+          10
+        ]
+      ]
+    },
+    "b10": {
+      "nome": "Frango Caipira Sítio Bom",
+      "feirante": "Roberto Lima",
+      "categoria": "carnes",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix",
+        "Débito",
+        "Crédito"
+      ],
+      "produtos": [
+        [
+          "Frango inteiro (kg)",
+          22.9
+        ],
+        [
+          "Coxa e sobrecoxa (kg)",
+          19.9
+        ],
+        [
+          "Linguiça caseira (kg)",
+          29.9
+        ]
+      ]
+    },
+    "b11": {
+      "nome": "Abacaxi do Litoral",
+      "feirante": "Sérgio Costa",
+      "categoria": "frutas",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Abacaxi (unidade)",
+          8
+        ],
+        [
+          "Melancia (kg)",
+          3.5
+        ],
+        [
+          "Banana nanica (dúzia)",
+          5
+        ]
+      ]
+    },
+    "b12": {
+      "nome": "Orgânicos Vale do Ribeira",
+      "feirante": "Helena Prado",
+      "categoria": "verduras",
+      "pagamentos": [
+        "Pix",
+        "Crédito"
+      ],
+      "produtos": [
+        [
+          "Alface orgânica (maço)",
+          5
+        ],
+        [
+          "Banana orgânica (dúzia)",
+          9
+        ],
+        [
+          "Mandioca orgânica (kg)",
+          8
+        ]
+      ]
+    },
+    "b13": {
+      "nome": "Raízes & Mandioca",
+      "feirante": "Francisco Dias",
+      "categoria": "legumes",
+      "pagamentos": [
+        "Dinheiro"
+      ],
+      "produtos": [
+        [
+          "Mandioca (kg)",
+          6.99
+        ],
+        [
+          "Inhame (kg)",
+          8.99
+        ],
+        [
+          "Batata-doce (kg)",
+          5.49
+        ]
+      ]
+    },
+    "b14": {
+      "nome": "Utilidades da Feira",
+      "feirante": "Rosa Martins",
+      "categoria": "outros",
+      "pagamentos": [
+        "Dinheiro",
+        "Pix"
+      ],
+      "produtos": [
+        [
+          "Pano de prato (3 un.)",
+          10
+        ],
+        [
+          "Esponja (pacote)",
+          6
+        ],
+        [
+          "Sacola retornável",
+          5
+        ]
+      ]
+    }
+  },
+  "FEIRAS": [
+    {
+      "id": "f1",
+      "dia": "dom",
+      "bairro": "Boqueirão",
+      "rua": "Rua das Palmeiras, entre a Rua A e a Rua B",
+      "inicio": "Rua A",
+      "fim": "Rua B",
+      "horario": "6h às 13h",
+      "barracas": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14"
+      ]
+    },
+    {
+      "id": "f2",
+      "dia": "dom",
+      "bairro": "Ocian",
+      "rua": "Rua dos Pescadores, perto da praça",
+      "inicio": "Praça",
+      "fim": "Avenida",
+      "horario": "6h às 12h",
+      "barracas": [
+        "b2",
+        "b3",
+        "b4",
+        "b7",
+        "b8",
+        "b9"
+      ]
+    },
+    {
+      "id": "f3",
+      "dia": "ter",
+      "bairro": "Guilhermina",
+      "rua": "Rua das Gaivotas, quadra 2",
+      "inicio": "Rua das Ondas",
+      "fim": "Rua do Sol",
+      "horario": "6h30 às 12h30",
+      "barracas": [
+        "b1",
+        "b2",
+        "b4",
+        "b6",
+        "b7",
+        "b10",
+        "b11",
+        "b13"
+      ]
+    },
+    {
+      "id": "f4",
+      "dia": "qua",
+      "bairro": "Tupi",
+      "rua": "Rua das Conchas, ao lado da escola",
+      "inicio": "Escola",
+      "fim": "Rua da Areia",
+      "horario": "6h às 12h",
+      "barracas": [
+        "b2",
+        "b3",
+        "b5",
+        "b7",
+        "b9",
+        "b12",
+        "b14"
+      ]
+    },
+    {
+      "id": "f5",
+      "dia": "qua",
+      "bairro": "Vila Mirim",
+      "rua": "Rua dos Coqueiros",
+      "inicio": "Rua Verde",
+      "fim": "Rua Azul",
+      "horario": "7h às 13h",
+      "barracas": [
+        "b1",
+        "b4",
+        "b6",
+        "b10",
+        "b11",
+        "b13"
+      ]
+    },
+    {
+      "id": "f6",
+      "dia": "qui",
+      "bairro": "Aviação",
+      "rua": "Rua das Andorinhas",
+      "inicio": "Rua 1",
+      "fim": "Rua 2",
+      "horario": "6h às 12h",
+      "barracas": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b7",
+        "b8",
+        "b11",
+        "b12",
+        "b14"
+      ]
+    },
+    {
+      "id": "f7",
+      "dia": "sex",
+      "bairro": "Caiçara",
+      "rua": "Rua das Estrelas, perto do posto de saúde",
+      "inicio": "Posto de saúde",
+      "fim": "Rua da Lua",
+      "horario": "6h às 12h30",
+      "barracas": [
+        "b2",
+        "b4",
+        "b6",
+        "b7",
+        "b9",
+        "b10",
+        "b13"
+      ]
+    },
+    {
+      "id": "f8",
+      "dia": "sab",
+      "bairro": "Canto do Forte",
+      "rua": "Rua das Ondas, junto à praça",
+      "inicio": "Praça",
+      "fim": "Rua da Praia",
+      "horario": "6h às 13h",
+      "barracas": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    },
+    {
+      "id": "f9",
+      "dia": "sab",
+      "bairro": "Solemar",
+      "rua": "Rua dos Cajueiros",
+      "inicio": "Rua Norte",
+      "fim": "Rua Sul",
+      "horario": "6h30 às 12h",
+      "barracas": [
+        "b2",
+        "b3",
+        "b7",
+        "b11",
+        "b13",
+        "b14"
+      ]
+    }
+  ]
+}

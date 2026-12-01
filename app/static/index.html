@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>é Feira! – Feiras de Praia Grande</title>
+  <meta name="description" content="Descubra onde tem feira hoje em Praia Grande, veja as barracas, produtos, preços e formas de pagamento.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__marca">
+      <span class="topo__logo" aria-hidden="true">🧺</span>
+      <div>
+        <h1 class="topo__titulo">é Feira!</h1>
+        <p class="topo__sub">Feiras livres de Praia Grande</p>
+      </div>
+    </div>
+    <a class="topo__link" href="questionarios.html">Fichas de pesquisa</a>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- TELA 1: Painel semanal -->
+    <section id="tela-semana" class="tela" aria-labelledby="titulo-semana">
+      <h2 id="titulo-semana" class="tela__titulo">Em que dia você quer ir à feira?</h2>
+      <p class="tela__ajuda">Escolha o dia da semana para ver onde tem feira.</p>
+
+      <div class="dias" role="group" aria-label="Dias da semana" id="lista-dias">
+        <!-- botões gerados pelo JavaScript -->
+      </div>
+
+      <h3 class="subtitulo" id="titulo-feiras" aria-live="polite"></h3>
+      <ul class="feiras" id="lista-feiras">
+        <!-- cartões das feiras gerados pelo JavaScript -->
+      </ul>
+    </section>
+
+    <!-- TELA 2: Organização das barracas -->
+    <section id="tela-feira" class="tela" aria-labelledby="titulo-feira" hidden>
+      <button type="button" class="voltar" id="btn-voltar">
+        <span aria-hidden="true">←</span> Voltar para os dias
+      </button>
+
+      <div class="feira-info">
+        <h2 id="titulo-feira" class="tela__titulo"></h2>
+        <p id="feira-endereco" class="feira-info__linha"></p>
+        <p id="feira-horario" class="feira-info__linha"></p>
+      </div>
+
+      <div class="busca">
+        <label for="campo-busca" class="busca__rotulo">Procure uma barraca ou produto</label>
+        <div class="busca__campo">
+          <span aria-hidden="true" class="busca__icone">🔍</span>
+          <input type="search" id="campo-busca" placeholder="Ex.: banana, pastel, peixe…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar por tipo de barraca" id="lista-filtros"></div>
+
+      <p class="resultado" id="resultado-busca" aria-live="polite"></p>
+
+      <h3 class="subtitulo">Mapa das barracas</h3>
+      <p class="tela__ajuda">Toque em uma barraca para ver produtos, preços e formas de pagamento.</p>
+
+      <div class="mapa" id="mapa">
+        <p class="mapa__ponta" id="mapa-inicio"></p>
+        <div class="mapa__rua">
+          <ol class="mapa__lado" id="lado-a" aria-label="Barracas do lado esquerdo"></ol>
+          <div class="mapa__corredor" aria-hidden="true"><span>corredor</span></div>
+          <ol class="mapa__lado" id="lado-b" aria-label="Barracas do lado direito"></ol>
+        </div>
+        <p class="mapa__ponta" id="mapa-fim"></p>
+      </div>
+
+      <div class="legenda" aria-hidden="true">
+        <span><i class="legenda__cor legenda__cor--on"></i> Combina com a busca</span>
+        <span><i class="legenda__cor legenda__cor--off"></i> Não combina</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- TELA 3: Detalhes da barraca -->
+  <dialog id="janela-barraca" class="janela" aria-labelledby="barraca-nome">
+    <div class="janela__topo">
+      <div>
+        <p class="janela__numero" id="barraca-numero"></p>
+        <h2 id="barraca-nome" class="janela__nome"></h2>
+        <p id="barraca-feirante" class="janela__feirante"></p>
+      </div>
+      <button type="button" class="janela__fechar" id="btn-fechar" aria-label="Fechar detalhes da barraca">✕</button>
+    </div>
+
+    <h3 class="janela__secao">Produtos e preços</h3>
+    <table class="tabela">
+      <caption class="sr-only">Produtos vendidos e preços</caption>
+      <thead>
+        <tr><th scope="col">Produto</th><th scope="col" class="tabela__preco">Preço</th></tr>
+      </thead>
+      <tbody id="barraca-produtos"></tbody>
+    </table>
+
+    <h3 class="janela__secao">Formas de pagamento</h3>
+    <ul class="pagamentos" id="barraca-pagamentos"></ul>
+
+    <button type="button" class="botao botao--largo" id="btn-fechar-2">Voltar ao mapa</button>
+  </dialog>
+
+  <footer class="rodape">
+    <p>Protótipo acadêmico – Disciplina de UX (DSM). Locais, barracas e preços são <strong>dados de exemplo</strong>.</p>
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
